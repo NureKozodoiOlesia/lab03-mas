@@ -1,0 +1,11 @@
+report,sample,score_0_2,comment
+01,ReportPrinter,1,"Загалом корисно, але замало інформації"
+02,ReportPrinter,1,Загалом прийнятно
+03,PayrollExport,1,"Добрий звіт, але щось важливе могло бути пропущене"
+04,OrderService,2,
+05,LibraryLoan,1,На межі між 1 і 2
+06,OrderService,2,Прийнятно
+07,LibraryLoan,2,
+08,ParkingFee,1,"Схожий на звіт 01, на межі між 1 і 2"
+09,ParkingFee,2,
+10,PayrollExport,2,Добрий звіт

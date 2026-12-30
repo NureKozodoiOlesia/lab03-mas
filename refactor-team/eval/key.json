@@ -1,0 +1,42 @@
+{
+  "01": {
+    "system": "team",
+    "id": "ReportPrinter"
+  },
+  "02": {
+    "system": "solo",
+    "id": "ReportPrinter"
+  },
+  "03": {
+    "system": "team",
+    "id": "PayrollExport"
+  },
+  "04": {
+    "system": "team",
+    "id": "OrderService"
+  },
+  "05": {
+    "system": "team",
+    "id": "LibraryLoan"
+  },
+  "06": {
+    "system": "solo",
+    "id": "OrderService"
+  },
+  "07": {
+    "system": "solo",
+    "id": "LibraryLoan"
+  },
+  "08": {
+    "system": "solo",
+    "id": "ParkingFee"
+  },
+  "09": {
+    "system": "team",
+    "id": "ParkingFee"
+  },
+  "10": {
+    "system": "solo",
+    "id": "PayrollExport"
+  }
+}

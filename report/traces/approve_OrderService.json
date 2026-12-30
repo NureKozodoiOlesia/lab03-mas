@@ -1,0 +1,206 @@
+{
+  "state": {
+    "drafts": 1,
+    "smell_tries": 1,
+    "feedback": "",
+    "smell_feedback": "",
+    "code": "1: public class OrderService {\n2:     public double total(double[] prices, int[] qty, String type, boolean express) {\n3:         double s = 0;\n4:         for (int i = 0; i < prices.length; i++) {\n5:             s = s + prices[i] * qty[i];\n6:         }\n7:         if (type.equals(\"VIP\")) {\n8:             s = s * 0.9;\n9:         } else if (type.equals(\"STAFF\")) {\n10:             s = s * 0.7;\n11:         }\n12:         if (express) {\n13:             if (s > 1000) {\n14:                 s = s + 0;\n15:             } else {\n16:                 s = s + 120;\n17:             }\n18:         }\n19:         return s;\n20:     }\n21: }",
+    "code_lines": 21,
+    "smells": {
+      "smells": [
+        {
+          "id": "S1",
+          "name": "Long Method",
+          "line": 2,
+          "reason": "Метод total виконує занадто багато завдань, включаючи обчислення суми, застосування знижок та додавання вартості доставки."
+        },
+        {
+          "id": "S2",
+          "name": "Magic Number",
+          "line": 13,
+          "reason": "Використання числової константи 1000 безпосередньо в коді ускладнює розуміння бізнес-логіки."
+        },
+        {
+          "id": "S3",
+          "name": "Primitive Obsession",
+          "line": 2,
+          "reason": "Використання рядка type замість спеціального типу даних або Enum для типів клієнтів є прикладом однієї з примітивних одержимостей."
+        }
+      ]
+    },
+    "smell_issues": [],
+    "plan": {
+      "steps": [
+        {
+          "order": 1,
+          "technique": "Replace Magic Literal",
+          "smell_id": "S2",
+          "action": "Замінити число 1000 на іменовану константу EXPRESS_THRESHOLD у метод total для кращого розуміння."
+        },
+        {
+          "order": 2,
+          "technique": "Replace Primitive with Object",
+          "smell_id": "S3",
+          "action": "Створити перелік або клас CustomerType для заміни примітивного рядка type."
+        },
+        {
+          "order": 3,
+          "technique": "Extract Method",
+          "smell_id": "S1",
+          "action": "Винести обчислення базової суми з масивів prices та qty у метод calculateBaseSum."
+        },
+        {
+          "order": 4,
+          "technique": "Extract Method",
+          "smell_id": "S1",
+          "action": "Винести застосування знижки залежно від типу клієнта у метод applyDiscount."
+        },
+        {
+          "order": 5,
+          "technique": "Extract Method",
+          "smell_id": "S1",
+          "action": "Винести логіку додавання вартості доставки у метод applyShipping."
+        }
+      ]
+    },
+    "plan_issues": [],
+    "risks": {
+      "risks": [
+        {
+          "step": 1,
+          "level": "low",
+          "description": "Поведінка програми не зміниться, оскільки число 1000 буде просто замінено на константу EXPRESS_THRESHOLD із тим самим значенням."
+        },
+        {
+          "step": 2,
+          "level": "medium",
+          "description": "Можлива зміна поведінки, якщо під час заміни примітивного рядка type на CustomerType виникнуть проблеми з невідомими значеннями, null-обробкою або прив'язкою до існуючих даних."
+        },
+        {
+          "step": 3,
+          "level": "low",
+          "description": "Поведінка програми не зміниться, оскільки виконується просте винесення існуючого циклу обчислення суми з масивів prices та qty у новий метод calculateBaseSum."
+        },
+        {
+          "step": 4,
+          "level": "low",
+          "description": "Поведінка програми не зміниться за умови правильної передачі змінних та збереження логіки знижок для VIP та STAFF у методі applyDiscount."
+        },
+        {
+          "step": 5,
+          "level": "low",
+          "description": "Поведінка програми не зміниться, якщо логіка перевірки express та порівняння з порогом буде повністю збережена всередині винесеного методу applyShipping."
+        }
+      ]
+    },
+    "tests": {
+      "tests": [
+        "Перевірка методу total зі звичайним клієнтом, без експрес-доставки та сумою менше порогового значення: prices = {100.0}, qty = {2}, type = \"REGULAR\", express = false має повернути 200.0.",
+        "Перевірка методу total для VIP клієнта зі знижкою: prices = {500.0}, qty = {2}, type = \"VIP\", express = false має повернути 900.0.",
+        "Перевірка методу total для STAFF клієнта: prices = {100.0}, qty = {5}, type = \"STAFF\", express = false має повернути 350.0.",
+        "Перевірка методу total з експрес-доставкою та сумою менше 1000 (додавання 120 доставки): prices = {100.0}, qty = {5}, type = \"REGULAR\", express = true має повернути 620.0.",
+        "Перевірка методу total з експрес-доставкою та сумою більше 1000 (без додавання вартості доставки): prices = {600.0}, qty = {2}, type = \"REGULAR\", express = true має повернути 1200.0."
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVE",
+      "comments": []
+    },
+    "stop_reason": "approved",
+    "report": "# План рефакторингу\n\n## Запахи коду\n- S1. **Long Method**, рядок 2: Метод total виконує занадто багато завдань, включаючи обчислення суми, застосування знижок та додавання вартості доставки.\n- S2. **Magic Number**, рядок 13: Використання числової константи 1000 безпосередньо в коді ускладнює розуміння бізнес-логіки.\n- S3. **Primitive Obsession**, рядок 2: Використання рядка type замість спеціального типу даних або Enum для типів клієнтів є прикладом однієї з примітивних одержимостей.\n\n## Тести до змін\n- Перевірка методу total зі звичайним клієнтом, без експрес-доставки та сумою менше порогового значення: prices = {100.0}, qty = {2}, type = \"REGULAR\", express = false має повернути 200.0.\n- Перевірка методу total для VIP клієнта зі знижкою: prices = {500.0}, qty = {2}, type = \"VIP\", express = false має повернути 900.0.\n- Перевірка методу total для STAFF клієнта: prices = {100.0}, qty = {5}, type = \"STAFF\", express = false має повернути 350.0.\n- Перевірка методу total з експрес-доставкою та сумою менше 1000 (додавання 120 доставки): prices = {100.0}, qty = {5}, type = \"REGULAR\", express = true має повернути 620.0.\n- Перевірка методу total з експрес-доставкою та сумою більше 1000 (без додавання вартості доставки): prices = {600.0}, qty = {2}, type = \"REGULAR\", express = true має повернути 1200.0.\n\n## Кроки\n- [ ] 1. **Replace Magic Literal** (S2): Замінити число 1000 на іменовану константу EXPRESS_THRESHOLD у метод total для кращого розуміння.\n- [ ] 2. **Replace Primitive with Object** (S3): Створити перелік або клас CustomerType для заміни примітивного рядка type.\n- [ ] 3. **Extract Method** (S1): Винести обчислення базової суми з масивів prices та qty у метод calculateBaseSum.\n- [ ] 4. **Extract Method** (S1): Винести застосування знижки залежно від типу клієнта у метод applyDiscount.\n- [ ] 5. **Extract Method** (S1): Винести логіку додавання вартості доставки у метод applyShipping.\n\n## Ризики\n- Крок 1 (low): Поведінка програми не зміниться, оскільки число 1000 буде просто замінено на константу EXPRESS_THRESHOLD із тим самим значенням.\n- Крок 2 (medium): Можлива зміна поведінки, якщо під час заміни примітивного рядка type на CustomerType виникнуть проблеми з невідомими значеннями, null-обробкою або прив'язкою до існуючих даних.\n- Крок 3 (low): Поведінка програми не зміниться, оскільки виконується просте винесення існуючого циклу обчислення суми з масивів prices та qty у новий метод calculateBaseSum.\n- Крок 4 (low): Поведінка програми не зміниться за умови правильної передачі змінних та збереження логіки знижок для VIP та STAFF у методі applyDiscount.\n- Крок 5 (low): Поведінка програми не зміниться, якщо логіка перевірки express та порівняння з порогом буде повністю збережена всередині винесеного методу applyShipping.\n\n## Рішення\nAPPROVE після 1 чернеток (причина зупинки: approved)."
+  },
+  "trace": [
+    {
+      "t": 0.01,
+      "author": "refactor_team",
+      "node": "intake@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 2.26,
+      "author": "smell_detector",
+      "node": "smell_detector@1",
+      "route": null,
+      "text": "{\n  \"smells\": [\n    {\n      \"id\": \"S1\",\n      \"name\": \"Long Method\",\n      \"line\": 2,\n      \"reason\": \"Метод total виконує занадто багато завдань, включаючи обчислення суми, застосування знижок та додавання вартості доставки.\"\n    },\n    {\n      \"id\": \"S2\",\n      \"name\": \"Magic Number\",\n      \"line\""
+    },
+    {
+      "t": 2.26,
+      "author": "refactor_team",
+      "node": "smell_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 3.41,
+      "author": "refactoring_planner",
+      "node": "refactoring_planner@1",
+      "route": null,
+      "text": "{\"steps\": [{\"order\": 1, \"technique\": \"Replace Magic Literal\", \"smell_id\": \"S2\", \"action\": \"Замінити число 1000 на іменовану константу EXPRESS_THRESHOLD у метод total для кращого розуміння.\"}, {\"order\": 2, \"technique\": \"Replace Primitive with Object\", \"smell_id\": \"S3\", \"action\": \"Створити перелік або"
+    },
+    {
+      "t": 3.41,
+      "author": "refactor_team",
+      "node": "plan_check@1",
+      "route": "ok",
+      "text": ""
+    },
+    {
+      "t": 5.18,
+      "author": "risk_assessor",
+      "node": "risk_assessor@1",
+      "route": null,
+      "text": "{\n  \"risks\": [\n    {\n      \"step\": 1,\n      \"level\": \"low\",\n      \"description\": \"Поведінка програми не зміниться, оскільки число 1000 буде просто замінено на константу EXPRESS_THRESHOLD із тим самим значенням.\"\n    },\n    {\n      \"step\": 2,\n      \"level\": \"medium\",\n      \"description\": \"Можлива змі"
+    },
+    {
+      "t": 14.39,
+      "author": "test_advisor",
+      "node": "test_advisor@1",
+      "route": null,
+      "text": "{\n  \"tests\": [\n    \"Перевірка методу total зі звичайним клієнтом, без експрес-доставки та сумою менше порогового значення: prices = {100.0}, qty = {2}, type = \\\"REGULAR\\\", express = false має повернути 200.0.\",\n    \"Перевірка методу total для VIP клієнта зі знижкою: prices = {500.0}, qty = {2}, type"
+    },
+    {
+      "t": 14.39,
+      "author": "refactor_team",
+      "node": "reviews@1",
+      "route": null,
+      "text": ""
+    },
+    {
+      "t": 15.22,
+      "author": "tech_lead",
+      "node": "tech_lead@1",
+      "route": null,
+      "text": "{\n  \"decision\": \"APPROVE\",\n  \"comments\": []\n}"
+    },
+    {
+      "t": 15.22,
+      "author": "refactor_team",
+      "node": "gate@1",
+      "route": "publish",
+      "text": ""
+    },
+    {
+      "t": 15.22,
+      "author": "refactor_team",
+      "node": "publish@1",
+      "route": null,
+      "text": "# План рефакторингу\n\n## Запахи коду\n- S1. **Long Method**, рядок 2: Метод total виконує занадто багато завдань, включаючи обчислення суми, застосування знижок та додавання вартості доставки.\n- S2. **Magic Number**, рядок 13: Використання числової константи 1000 безпосередньо в коді ускладнює розумін"
+    }
+  ],
+  "llm_calls": {
+    "smell_detector": 1,
+    "refactoring_planner": 1,
+    "risk_assessor": 1,
+    "test_advisor": 1,
+    "tech_lead": 1
+  },
+  "tokens": {
+    "smell_detector": 738,
+    "refactoring_planner": 1117,
+    "risk_assessor": 1168,
+    "test_advisor": 1130,
+    "tech_lead": 2003
+  },
+  "seconds": 15.22
+}
