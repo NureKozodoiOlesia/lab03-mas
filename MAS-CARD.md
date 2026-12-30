@@ -6,7 +6,7 @@
 - Дата: 30.12.2026
 - Автор: Козодой О. Д., група ПЗПІ-23-2, e-mail olesia.kozodoi@nure.ua
 - Ліцензія: MIT
-- Посилання на архів: [посилання на Google Диску, додати після завантаження]
+- Посилання на архів: https://drive.google.com/file/d/16Pto8TChZ4GtRd-VgA_XszpaykUr1M_L/view?usp=drive_link
 
 ## 2. Призначення
 - Задача: план рефакторингу Java-класу (варіант 13).
